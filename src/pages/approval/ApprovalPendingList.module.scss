@@ -1,0 +1,84 @@
+.container {
+  /* ★★★ 부모(.content)의 너비에 맞춰지므로 width: 100%는 불필요 */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%; /* 부모의 높이를 꽉 채움 */
+}
+
+.sectionTitle {
+    font-size: 24px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 28px;
+  }
+
+.filterRow, .filterGroup {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.resultInfo {
+  background: #e3f2fd;
+  color: #1976d2;
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 16px;
+  border-left: 4px solid #2196f3;
+}
+
+.list, .reportList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: visible; // 결재선이 잘리지 않도록 visible로 설정
+}
+
+.error, .noReports {
+  text-align: center;
+  padding: 40px;
+  color: #888;
+}
+
+.noReports {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 0;
+  text-align: center;
+  color: #888;
+}
+
+.noReportsIcon {
+  font-size: 48px;
+  margin-bottom: 10px;
+  color: #ccc;
+}
+
+/* --- 📱 모바일 반응형 스타일 (768px 미만일 때 적용) --- */
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+    height: calc(100vh - 150px); // 모바일에서 높이 조정
+    overflow: visible; // 결재선이 잘리지 않도록 visible로 설정
+  }
+
+  .sectionTitle {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+
+  .filterRow, .filterGroup {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .list, .reportList {
+    gap: 8px;
+  }
+} 

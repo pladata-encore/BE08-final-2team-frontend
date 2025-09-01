@@ -1,0 +1,32 @@
+/* /src/pages/approval/ApprovalPage.module.scss */
+
+.approvalPageContainer {
+  display: flex;
+  height: 100vh; /* 화면 전체 높이를 차지 */
+  background-color: #f4f7fa;
+  /* ★★★ 페이지 전체에 가로 스크롤이 생기는 것을 원천적으로 방지 */
+  overflow: hidden; 
+}
+
+
+.content {
+  /* ★★★ 메인 콘텐츠 영역의 핵심 수정 부분 ★★★ */
+  flex: 1; /* 1. 사이드바를 제외한 모든 공간을 차지 */
+  min-width: 0; /* 2. 내용이 길어져도 부모를 밀어내지 않고 스스로의 너비를 유지 (가장 중요!) */
+  overflow-y: auto; /* 3. 내용이 길어지면 이 영역 안에서만 세로 스크롤 생성 */
+  padding: 24px 32px;
+}
+
+/* --- 📱 모바일 레이아웃 스타일 --- */
+.mobileLayout {
+  flex-direction: column;
+  height: auto;
+  overflow: visible; /* 모바일에서는 일반 페이지처럼 스크롤 */
+
+  .content {
+    padding: 16px;
+    /* 하단 네비게이션에 내용이 가려지지 않도록 여백 확보 */
+    padding-bottom: 80px; 
+    overflow-y: visible;
+  }
+}

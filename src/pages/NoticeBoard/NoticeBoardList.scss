@@ -1,0 +1,490 @@
+.notice-board {
+  max-width: 1000px;
+  margin: 40px auto;
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  .header {
+    z-index: 0;
+    display: flex;
+    padding-bottom: 0px;
+    padding-left: 15px;
+    padding-right: 15px;
+    h2 {
+      width: 150px;
+      font-size: 25px;
+      margin-bottom: 30px;
+      margin-right: 10px;
+      font-weight: bold;
+      flex-wrap: wrap;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+
+      input[type='date'],
+      input[type='text'],
+      select,
+      button {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.95rem;
+      }
+
+      input,
+      select {
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 14px;
+      }
+
+      .reset-button {
+        background-color: #e0e0e0;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+
+        &:hover {
+          background-color: #d5d5d5;
+        }
+      }
+
+      .write-button {
+        margin-left: auto;
+        background-color: #4a7ae5;
+        color: white;
+        border: none;
+        padding: 8px;
+        border-radius: 6px;
+        cursor: pointer;
+
+        &:hover {
+          background-color: #3a63c9;
+        }
+      }
+    }
+
+    .write-button-wrapper {
+      display: flex;
+      justify-content: right;
+      margin-left: 55%;
+
+      .write-button {
+        padding: 0.5rem 1.2rem;
+        background-color: #4e73df;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+
+        &:hover {
+          background-color: #395bb6;
+        }
+      }
+    }
+
+    .post-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      li {
+        display: grid;
+        grid-template-columns: 80px 1fr 120px 120px 80px;
+        padding: 12px;
+        border-bottom: 1px solid #eee;
+        font-size: 14px;
+        align-items: center;
+        cursor: pointer;
+
+        &.notice {
+          background: #f9f9f9;
+          font-weight: bold;
+        }
+
+        &.notice-header {
+          background: #ececec;
+          font-weight: bold;
+        }
+
+        &:hover {
+          background-color: #f1f4ff;
+        }
+
+        &.no-post {
+          grid-column: span 5;
+          text-align: center;
+          color: #999;
+        }
+
+        span:nth-child(2) {
+          overflow: hidden;
+          white-space: nowrap;
+          text-overflow: ellipsis;
+        }
+      }
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+      gap: 6px;
+
+      button {
+        padding: 6px 12px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        background: white;
+        cursor: pointer;
+
+        &.active {
+          background-color: #4a7ae5;
+          color: white;
+        }
+
+        &:disabled {
+          background: #eee;
+          cursor: not-allowed;
+        }
+      }
+    }
+
+    .title-input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+
+    .content-textarea {
+      width: 100%;
+      height: 200px;
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+
+    .options,
+    .attachments,
+    .buttons {
+      margin-top: 10px;
+    }
+
+    .buttons button {
+      margin-right: 10px;
+      padding: 6px 12px;
+      background-color: blue;
+      color: black;
+      border: none;
+      cursor: pointer;
+    }
+  }
+}
+
+.notice-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+
+  thead {
+    border-bottom: 1px solid #ccc; // ✅ 컬럼명 아래 실선
+  }
+
+  th,
+  td {
+    padding: 6px;
+    border: none;
+    text-align: center;
+  }
+
+  td:nth-child(3) {
+    text-align: left; // ✅ 제목만 왼쪽 정렬
+  }
+
+  // zebra striping 적용
+  tbody tr:nth-child(odd) {
+    background-color: #ffffff;
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
+
+  .notice-row {
+    background-color: #eef3ff;
+  }
+
+  .divider-row td {
+    padding: 0;
+    border: none;
+
+    hr {
+      border: none;
+      border-top: 2px solid #999;
+      margin: 8px 0;
+    }
+  }
+
+  tr:hover {
+    background-color: #f0f0f0;
+    cursor: pointer;
+  }
+
+  .no-post {
+    text-align: center;
+    padding: 20px;
+    color: #888;
+  }
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 20px;
+  justify-content: center;
+  font-family: 'Pretendard', sans-serif;
+
+  button {
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    background-color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+
+    &:hover:not(:disabled) {
+      background-color: #f5f5f5;
+    }
+
+    &.active {
+      background-color: #007bff;
+      color: white;
+      border-color: #007bff;
+      font-weight: bold;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      color: #ccc;
+    }
+  }
+
+  .ellipsis {
+    padding: 6px 8px;
+    font-size: 14px;
+    color: #999;
+    user-select: none;
+  }
+
+  /* 반응형 */
+  @media (max-width: 768px) {
+    gap: 4px;
+
+    button {
+      padding: 5px 8px;
+      font-size: 13px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    gap: 3px;
+
+    /* 모바일에서는 버튼 개수 제한 */
+    button,
+    .ellipsis {
+      display: none;
+    }
+
+    /* 이전/다음 + 현재 페이지만 표시 */
+    button.active,
+    button:first-child,
+    button:last-child {
+      display: inline-block;
+    }
+  }
+}
+
+.page-size-selector {
+  display: flex;
+  justify-content: right; // ✅ 가운데 정렬
+  align-items: center;
+  margin-top: 10px;
+
+  label {
+    margin-right: 8px;
+  }
+
+  select {
+    padding: 5px;
+  }
+}
+
+.view-mode-buttons {
+  margin-right: 10px;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  font-family: 'arial';
+
+  button {
+    border-radius: 50%;
+    margin-right: 5px;
+    padding: 6px 12px;
+    border: 0px solid #ccc;
+    background-color: #f3f3f3;
+    font-size: 0.95rem;
+    cursor: pointer;
+    &.active {
+      background-color: #007bff;
+      color: white;
+      font-weight: 700;
+      border-color: #007bff;
+    }
+    &:hover {
+      background-color: #e0e0e0;
+    }
+  }
+
+  .favorite-toggle {
+    display: flex;
+    align-items: center;
+    font-size: 0.95rem;
+    margin-left: auto;
+    gap: 4px;
+    font-family: inherit; // ✅ 전체 글꼴과 동일하게
+    cursor: pointer;
+    user-select: none;
+    padding: 6px 12px;
+    border: 0px solid #ccc;
+
+    input[type='checkbox'] {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    span {
+      cursor: pointer;
+      user-select: none;
+      font-family: inherit; // ✅ 통일된 글꼴 적용
+    }
+  }
+}
+
+.bold-row {
+  font-weight: bold;
+}
+
+.favorite-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 2px 6px;
+  font-size: 1.3em;
+  transition:
+    transform 0.2s ease,
+    color 0.3s ease;
+  color: #bbb;
+
+  &:hover {
+    transform: scale(1.2);
+    color: gold; // 호버 시 노란 별
+  }
+
+  &.active {
+    color: gold; // 즐겨찾기 된 경우
+    .star-icon {
+      animation: pop 0.3s ease-in-out;
+    }
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.5);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.write-button-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+
+  .write-button {
+    padding: 6px 12px;
+    font-size: 0.95rem;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+
+    &:hover {
+      background-color: #0056b3;
+    }
+  }
+
+  .favorite-toggle-icon {
+    font-size: 1rem;
+    font-family: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #f5b400;
+    padding: 0;
+    margin-left: 2px;
+
+    &:hover {
+      color: #d49f00;
+    }
+  }
+}
+
+.active-star {
+  color: gold;
+  font-size: 1rem;
+  animation: pop 0.3s ease-in-out;
+}
+
+.star {
+  animation: pop 0.3s ease-in-out;
+  color: #bbb;
+}
+
+.date-wrapper {
+  display: inline-block;
+  max-width: 140px !important;
+  margin-right: 0px !important;
+}
+
+.custom-date-input {
+  max-width: 140px !important;
+  width: 100% !important;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: white;
+  color: #000;
+  box-sizing: border-box;
+
+  &::placeholder {
+    color: #999;
+  }
+}

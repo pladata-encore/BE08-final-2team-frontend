@@ -1,0 +1,193 @@
+
+/* --- 💻 데스크탑 기본 스타일 (Grid 레이아웃 사용) --- */
+.reportItem {
+  display: grid;
+  // 각 열의 너비를 지정 (왼쪽, 중앙, 오른쪽)
+  grid-template-columns: 200px 1fr auto; 
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.12s ease-out, box-shadow 0.12s ease-out;
+  overflow: visible; // 결재선이 잘리지 않도록 visible로 설정
+
+  &:hover {
+    background-color: #f8f9fa;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  &:focus-within {
+    outline: 2px solid #1976d2;
+    outline-offset: -2px;
+    background-color: #f3f8ff;
+  }
+}
+
+/* --- 각 그리드 영역 스타일 --- */
+.left-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0; // 내용이 길어질 때 ... 처리를 위해
+}
+
+.doc-icon {
+  font-size: 24px;
+  color: #adb5bd;
+}
+
+.template-name {
+  font-size: 14px;
+  color: #495057;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.attachment-indicator {
+  font-size: 13px;
+  color: #868e96;
+}
+
+.schedule-info {
+  /* 예약 정보 스타일 */
+}
+
+.center-section {
+  flex: 1; /* 남은 공간을 모두 차지하도록 설정 */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0; /* ★★★ 핵심: flex item이 줄어들 수 있도록 허용 */
+  margin: 0 16px;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+
+  /* ★★★ 핵심: 텍스트가 길어질 경우 ... 처리 */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-info {
+  font-size: 13px;
+  color: #868e96;
+}
+
+.right-section {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; // 오른쪽 정렬
+  gap: 8px;
+  min-width: 0; // 결재선이 잘리지 않도록 최소 너비 제한 해제
+  overflow: visible; // 결재선이 잘리지 않도록 visible로 설정
+}
+
+.cancel-schedule-btn {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  
+  &:hover {
+    background-color: #c82333;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .reportItem {
+    // 1. 수직 레이아웃으로 변경
+    flex-direction: column;
+    align-items: flex-start; // 모든 내용을 왼쪽 정렬
+    gap: 12px; // 각 섹션 사이의 간격
+    padding: 16px; // 패딩 조정
+  }
+
+  // 2. 모든 섹션이 화면 너비 전체를 사용하도록 설정
+  .left-section,
+  .center-section,
+  .right-section {
+    width: 100%;
+  }
+
+  // 3. 정보 표시 순서 재정렬 (선택사항이지만 추천)
+  .center-section {
+    order: 1; // 제목/부가정보를 맨 위로
+  }
+  .left-section {
+    order: 2; // 양식명/예약정보를 중간으로
+  }
+  .right-section {
+    order: 3; // 결재선을 맨 아래로
+    justify-content: space-between; // 결재선과 취소 버튼을 양쪽 끝으로
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  // 4. 중앙 섹션의 내부 레이아웃 조정
+  .center-section {
+    padding: 0; // 불필요한 패딩 제거
+  }
+  .card-info {
+    // 기안일, 기안자 텍스트가 잘리지 않도록
+    span {
+      max-width: none;
+    }
+  }
+
+  // 5. 예약 취소 버튼 모바일 스타일
+  .cancel-schedule-btn {
+    width: 100%;
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .reportItem {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .card-title {
+    font-size: 14px;
+  }
+
+  .card-info {
+    font-size: 12px;
+  }
+
+  .template-name {
+    font-size: 13px;
+  }
+
+  .approval-line-box{
+    display: none;
+  }
+}
+
+/* ★★★ 여기가 핵심 수정 부분입니다 ★★★ */
+.statusSection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; // 예약정보와 결재선을 양쪽 끝으로
+  flex-wrap: wrap; // 화면 좁아지면 줄바꿈
+  gap: 8px 16px;
+}

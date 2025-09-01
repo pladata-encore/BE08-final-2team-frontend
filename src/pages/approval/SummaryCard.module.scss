@@ -1,0 +1,89 @@
+.summaryCard {
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+    border: 1px solid #e9ecef;
+  }
+  
+  .summaryCard:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+    border-color: #007bff;
+  }
+  
+  .cardContent {
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+  
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  .title {
+    font-size: 15px;
+    color: #6c757d;
+    font-weight: 500;
+  }
+  
+  .count {
+    font-size: 28px;
+    font-weight: 700;
+    color: #343a40;
+  }
+  
+  .iconWrapper {
+    margin-left: auto;
+    background-color: #e9ecef;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative; /* 배지 포지셔닝 기준 */
+  }
+  
+  .icon {
+    width: 24px;
+    height: 24px;
+    opacity: 0.8;
+  } 
+
+.mobileBadge {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .summaryCard { padding: 14px; }
+  .title { font-size: 13px; }
+  .count { font-size: 22px; }
+  .iconWrapper { width: 40px; height: 40px; }
+  .icon { width: 20px; height: 20px; }
+  .mobileBadge {
+    display: inline-flex;
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    background: #ff3b30;
+    color: #fff;
+    border-radius: 999px;
+    font-size: 10px;
+    line-height: 18px;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+} 
+  

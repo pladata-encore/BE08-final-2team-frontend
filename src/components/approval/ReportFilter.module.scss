@@ -1,0 +1,142 @@
+.filterContainer {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border: 1px solid #e9ecef;
+}
+
+.filterHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+
+  h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+  }
+}
+
+.clearButton {
+  background: #6c757d;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background: #5a6268;
+  }
+}
+
+.filterContent {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.filterRow {
+  display: flex;
+  align-items: center;
+}
+
+.filterItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+
+  label {
+    font-weight: 500;
+    color: #495057;
+    min-width: 60px;
+    font-size: 14px;
+  }
+
+  /* 모든 input과 select의 공통 스타일 */
+  input, select {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+
+    &:focus {
+      outline: none;
+      border-color: #4a7ae5;
+      box-shadow: 0 0 0 2px rgba(74, 122, 229, 0.25);
+    }
+  }
+}
+
+.dateInputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dateSeparator {
+  color: #6c757d;
+  font-weight: 500;
+}
+
+/* ★★★ 핵심 수정 부분 ★★★ */
+.dateInput {
+  width: 140px;
+  color: #868e96; /* 플레이스홀더와 비슷한 연한 색상 */
+
+  /* 플레이스홀더 스타일 지정 */
+  &::placeholder {
+    color: #868e96;
+    opacity: 1; /* 브라우저 기본 투명도 제거 */
+  }
+
+  /* 실제 값이 입력되었을 때 (날짜 선택 후) 텍스트 색상을 진하게 변경 */
+  &:not(:placeholder-shown) {
+    color: #212529;
+  }
+}
+
+.titleInput {
+  flex: 1; /* 남은 공간을 모두 차지하도록 변경 */
+  max-width: 400px; /* 너무 길어지지 않도록 최대 너비 설정 */
+}
+
+/* --- 반응형 --- */
+@media (max-width: 768px) {
+  .filterContent {
+    gap: 16px;
+  }
+  
+  .filterRow, .filterItem {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .filterItem {
+    width: 100%;
+    label {
+      min-width: auto;
+    }
+  }
+
+  .dateInputs, .titleInput {
+    width: 100%;
+  }
+
+  .dateInputs {
+    gap: 8px;
+  }
+  
+  /* ★★★ 반응형에서도 클래스 선택자로 변경 ★★★ */
+  .dateInput {
+    width: 100%;
+  }
+}
